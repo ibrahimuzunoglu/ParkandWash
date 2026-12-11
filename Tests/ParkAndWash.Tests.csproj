@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ParkAndWash/Common/Models/*.cs" LinkBase="Ortak/Modeller" />
+    <Compile Include="../ParkAndWash/Common/OrtakVeriler.cs" Link="Ortak/OrtakVeriler.cs" />
+    <Compile Include="../ParkAndWash/Common/OrnekVeriler.cs" Link="Ortak/OrnekVeriler.cs" />
+    <Compile Include="../ParkAndWash/Common/Sabitler.cs" Link="Ortak/Sabitler.cs" />
+    <Compile Include="../ParkAndWash/Users/KullaniciIslemleri.cs" Link="Servisler/KullaniciIslemleri.cs" />
+    <Compile Include="../ParkAndWash/Parking/OtoparkIslemleri.cs" Link="Servisler/OtoparkIslemleri.cs" />
+    <Compile Include="../ParkAndWash/CarWash/YikamaIslemleri.cs" Link="Servisler/YikamaIslemleri.cs" />
+    <Compile Include="../ParkAndWash/Payment/OdemeIslemleri.cs" Link="Servisler/OdemeIslemleri.cs" />
+  </ItemGroup>
+</Project>

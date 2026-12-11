@@ -17,3 +17,4 @@ jobs:
           dotnet-version: '8.0.x'
       - run: dotnet build ParkAndWash.sln -c Debug
       - run: dotnet build ParkAndWash.sln -c Release --no-restore
+      - run: dotnet run --project Tests/ParkAndWash.Tests.csproj -c Release
