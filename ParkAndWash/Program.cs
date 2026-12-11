@@ -9,23 +9,30 @@ namespace ParkAndWash;
 internal static class Program
 {
     [STAThread]
-    private static void Main(string[] args)
+    private static void Main(string[] secenekler)
     {
         ApplicationConfiguration.Initialize();
 
 #if DEBUG
-        if (Array.Exists(args, argument => argument == "--dev"))
+        foreach (string secenek in secenekler)
         {
-            using var menu = new DevMenuForm();
-            Application.Run(menu);
-            if (!menu.OpenNormalApplication)
+            if (secenek == "--dev")
             {
-                return;
+                using (DenemeMenusu menu = new DenemeMenusu())
+                {
+                    menu.ShowDialog();
+                    if (!menu.NormalUygulamayiAc)
+                    {
+                        return;
+                    }
+                }
+
+                break;
             }
         }
 #endif
 
-        AppData.InitializeNormal();
-        Application.Run(new LoginForm());
+        OrtakVeriler.BaslangicVerileriniHazirla();
+        Application.Run(new GirisFormu());
     }
 }

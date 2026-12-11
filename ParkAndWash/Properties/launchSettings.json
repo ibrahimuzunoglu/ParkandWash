@@ -1,11 +1,11 @@
 {
   "profiles": {
+    "Park & Wash - Normal giriş": {
+      "commandName": "Project"
+    },
     "Park & Wash - Geliştirici menüsü (Debug)": {
       "commandName": "Project",
       "commandLineArgs": "--dev"
-    },
-    "Park & Wash - Normal giriş": {
-      "commandName": "Project"
     }
   }
 }

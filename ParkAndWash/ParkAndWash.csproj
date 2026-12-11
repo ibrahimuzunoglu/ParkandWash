@@ -8,45 +8,45 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Update="CarWash/WashForm.cs" SubType="Form" />
-    <Compile Update="CarWash/WashForm.Designer.cs" DependentUpon="WashForm.cs" />
-    <EmbeddedResource Update="CarWash/WashForm.resx" DependentUpon="WashForm.cs" />
-    <Compile Update="CarWash/WashManagementForm.cs" SubType="Form" />
-    <Compile Update="CarWash/WashManagementForm.Designer.cs" DependentUpon="WashManagementForm.cs" />
-    <EmbeddedResource Update="CarWash/WashManagementForm.resx" DependentUpon="WashManagementForm.cs" />
-    <Compile Update="Development/DevMenuForm.cs" SubType="Form" />
-    <Compile Update="Development/DevMenuForm.Designer.cs" DependentUpon="DevMenuForm.cs" />
-    <EmbeddedResource Update="Development/DevMenuForm.resx" DependentUpon="DevMenuForm.cs" />
-    <Compile Update="Parking/ParkingForm.cs" SubType="Form" />
-    <Compile Update="Parking/ParkingForm.Designer.cs" DependentUpon="ParkingForm.cs" />
-    <EmbeddedResource Update="Parking/ParkingForm.resx" DependentUpon="ParkingForm.cs" />
-    <Compile Update="Parking/ParkingManagementForm.cs" SubType="Form" />
-    <Compile Update="Parking/ParkingManagementForm.Designer.cs" DependentUpon="ParkingManagementForm.cs" />
-    <EmbeddedResource Update="Parking/ParkingManagementForm.resx" DependentUpon="ParkingManagementForm.cs" />
-    <Compile Update="Payment/HistoryForm.cs" SubType="Form" />
-    <Compile Update="Payment/HistoryForm.Designer.cs" DependentUpon="HistoryForm.cs" />
-    <EmbeddedResource Update="Payment/HistoryForm.resx" DependentUpon="HistoryForm.cs" />
-    <Compile Update="Payment/PaymentForm.cs" SubType="Form" />
-    <Compile Update="Payment/PaymentForm.Designer.cs" DependentUpon="PaymentForm.cs" />
-    <EmbeddedResource Update="Payment/PaymentForm.resx" DependentUpon="PaymentForm.cs" />
-    <Compile Update="Payment/RevenueForm.cs" SubType="Form" />
-    <Compile Update="Payment/RevenueForm.Designer.cs" DependentUpon="RevenueForm.cs" />
-    <EmbeddedResource Update="Payment/RevenueForm.resx" DependentUpon="RevenueForm.cs" />
-    <Compile Update="Users/CustomerDashboard.cs" SubType="Form" />
-    <Compile Update="Users/CustomerDashboard.Designer.cs" DependentUpon="CustomerDashboard.cs" />
-    <EmbeddedResource Update="Users/CustomerDashboard.resx" DependentUpon="CustomerDashboard.cs" />
-    <Compile Update="Users/EmployeeDashboard.cs" SubType="Form" />
-    <Compile Update="Users/EmployeeDashboard.Designer.cs" DependentUpon="EmployeeDashboard.cs" />
-    <EmbeddedResource Update="Users/EmployeeDashboard.resx" DependentUpon="EmployeeDashboard.cs" />
-    <Compile Update="Users/LoginForm.cs" SubType="Form" />
-    <Compile Update="Users/LoginForm.Designer.cs" DependentUpon="LoginForm.cs" />
-    <EmbeddedResource Update="Users/LoginForm.resx" DependentUpon="LoginForm.cs" />
-    <Compile Update="Users/RegisterForm.cs" SubType="Form" />
-    <Compile Update="Users/RegisterForm.Designer.cs" DependentUpon="RegisterForm.cs" />
-    <EmbeddedResource Update="Users/RegisterForm.resx" DependentUpon="RegisterForm.cs" />
+    <Compile Update="CarWash/YikamaFormu.cs" SubType="Form" />
+    <Compile Update="CarWash/YikamaFormu.Designer.cs" DependentUpon="YikamaFormu.cs" />
+    <EmbeddedResource Update="CarWash/YikamaFormu.resx" DependentUpon="YikamaFormu.cs" />
+    <Compile Update="CarWash/YikamaYonetimFormu.cs" SubType="Form" />
+    <Compile Update="CarWash/YikamaYonetimFormu.Designer.cs" DependentUpon="YikamaYonetimFormu.cs" />
+    <EmbeddedResource Update="CarWash/YikamaYonetimFormu.resx" DependentUpon="YikamaYonetimFormu.cs" />
+    <Compile Update="Development/DenemeMenusu.cs" SubType="Form" />
+    <Compile Update="Development/DenemeMenusu.Designer.cs" DependentUpon="DenemeMenusu.cs" />
+    <EmbeddedResource Update="Development/DenemeMenusu.resx" DependentUpon="DenemeMenusu.cs" />
+    <Compile Update="Parking/OtoparkFormu.cs" SubType="Form" />
+    <Compile Update="Parking/OtoparkFormu.Designer.cs" DependentUpon="OtoparkFormu.cs" />
+    <EmbeddedResource Update="Parking/OtoparkFormu.resx" DependentUpon="OtoparkFormu.cs" />
+    <Compile Update="Parking/OtoparkDurumFormu.cs" SubType="Form" />
+    <Compile Update="Parking/OtoparkDurumFormu.Designer.cs" DependentUpon="OtoparkDurumFormu.cs" />
+    <EmbeddedResource Update="Parking/OtoparkDurumFormu.resx" DependentUpon="OtoparkDurumFormu.cs" />
+    <Compile Update="Payment/GecmisFormu.cs" SubType="Form" />
+    <Compile Update="Payment/GecmisFormu.Designer.cs" DependentUpon="GecmisFormu.cs" />
+    <EmbeddedResource Update="Payment/GecmisFormu.resx" DependentUpon="GecmisFormu.cs" />
+    <Compile Update="Payment/OdemeFormu.cs" SubType="Form" />
+    <Compile Update="Payment/OdemeFormu.Designer.cs" DependentUpon="OdemeFormu.cs" />
+    <EmbeddedResource Update="Payment/OdemeFormu.resx" DependentUpon="OdemeFormu.cs" />
+    <Compile Update="Payment/GunlukKazancFormu.cs" SubType="Form" />
+    <Compile Update="Payment/GunlukKazancFormu.Designer.cs" DependentUpon="GunlukKazancFormu.cs" />
+    <EmbeddedResource Update="Payment/GunlukKazancFormu.resx" DependentUpon="GunlukKazancFormu.cs" />
+    <Compile Update="Users/MusteriFormu.cs" SubType="Form" />
+    <Compile Update="Users/MusteriFormu.Designer.cs" DependentUpon="MusteriFormu.cs" />
+    <EmbeddedResource Update="Users/MusteriFormu.resx" DependentUpon="MusteriFormu.cs" />
+    <Compile Update="Users/CalisanFormu.cs" SubType="Form" />
+    <Compile Update="Users/CalisanFormu.Designer.cs" DependentUpon="CalisanFormu.cs" />
+    <EmbeddedResource Update="Users/CalisanFormu.resx" DependentUpon="CalisanFormu.cs" />
+    <Compile Update="Users/GirisFormu.cs" SubType="Form" />
+    <Compile Update="Users/GirisFormu.Designer.cs" DependentUpon="GirisFormu.cs" />
+    <EmbeddedResource Update="Users/GirisFormu.resx" DependentUpon="GirisFormu.cs" />
+    <Compile Update="Users/KayitFormu.cs" SubType="Form" />
+    <Compile Update="Users/KayitFormu.Designer.cs" DependentUpon="KayitFormu.cs" />
+    <EmbeddedResource Update="Users/KayitFormu.resx" DependentUpon="KayitFormu.cs" />
   </ItemGroup>
   <ItemGroup Condition="'$(Configuration)' != 'Debug'">
-    <Compile Remove="Development/**/*.cs;Common/TestData.cs" />
+    <Compile Remove="Development/**/*.cs;Common/OrnekVeriler.cs" />
     <EmbeddedResource Remove="Development/**/*.resx" />
   </ItemGroup>
 </Project>
