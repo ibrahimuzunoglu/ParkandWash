@@ -1,3 +1,4 @@
+using System.Drawing;
 using ParkAndWash.Common;
 using ParkAndWash.Common.Models;
 
@@ -37,6 +38,14 @@ public partial class YikamaYonetimFormu : Form
         List<YikamaIslemi> bekleyenler = YikamaIslemleri.BekleyenYikamalariGetir();
         lblBekleyenAraclar.Text = $"Bekleyen araçlar ({bekleyenler.Count})";
         lstBekleyenAraclar.Items.Clear();
+        if (bekleyenler.Count > 0)
+        {
+            lstBekleyenAraclar.BackColor = Gorunum.BekliyorRengi;
+        }
+        else
+        {
+            lstBekleyenAraclar.BackColor = SystemColors.Window;
+        }
 
         foreach (YikamaIslemi yikama in bekleyenler)
         {

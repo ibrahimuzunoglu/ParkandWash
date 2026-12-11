@@ -107,7 +107,7 @@ partial class OdemeFormu
         btnOdemeYap.Size = new Size(245, 48);
         btnOdemeYap.Text = "Ödeme yap";
         btnOdemeYap.TabIndex = 4;
-        btnOdemeYap.Click += PayButtonClick;
+        btnOdemeYap.Click += OdemeYap_Click;
 
         // btnYenile
         btnYenile.Location = new Point(309, 468);
