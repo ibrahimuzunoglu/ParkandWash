@@ -14,4 +14,4 @@ Park & Wash tek uygulamada 12 park yerini ve 2 yıkama alanını yönetir. Müş
 
 Park yeri yıkama boyunca araç için ayrılmış kalır. Yıkama beklerken veya devam ederken çıkış engellenir. Ödeme başarıyla tamamlandığında işlem geçmişe eklenir, park serbest bırakılır ve ücretlendirilen yıkama aktif listeden çıkarılır. Çalışan geliri gerçekleşmiş ödemelerden hesaplanır.
 
-Uygulama .NET 8 Windows Forms ve bellekteki `AppData` ile çalışır. Oturum değişimi hizmet verilerini korur. Program kapatılınca veriler sona erer. Debug senaryolarındaki sahte müşteri hesapları ve işlemler ayrı başlangıç verileridir.
+Uygulama .NET 8 Windows Forms ve bellekteki `OrtakVeriler` ile çalışır. Oturum değişimi hizmet verilerini korur. Program kapatılınca veriler sona erer. Debug senaryolarındaki sahte müşteri hesapları ve işlemler ayrı başlangıç verileridir.

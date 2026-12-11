@@ -8,7 +8,7 @@
 | Designer açılmıyor | Windows'ta Ctrl+Shift+B ile ilk derleme hatasını düzeltin. Formun ana `.cs` dosyasında Shift+F7 kullanın. Parametresiz kurucuda `InitializeComponent()` çağrısını koruyun. |
 | Düğme olayının koduna gelmiyor | F4 → yıldırım → Click satırındaki metot adını kontrol edin. Olayı tekrar ekleyerek iki kez bağlamayın. |
 | Test müşterisi bulunamadı | Debug profilini, senaryoyu ve müşteri açılır listesini kontrol edin. **Normal uygulamayı aç** örnek veriyi boşaltır. |
-| Ödeme/kayıt/park/yıkama geliştiriliyor mesajı | Servisteki ilgili TODO henüz açık. Önce örnek kayıtlarla ekranı test edin. |
+| Ödeme düğmesi kapalı | Yıkamanın bekleme durumunu ve aracın aktif hizmeti olup olmadığını kontrol edin. |
 | Beklenen bir önceki veri kayboldu | Senaryo değiştirildiğinde veya sıfırlanınca örnek veriler yeniden kurulur. Aynı senaryoda ekran kapatıp açmak veriyi korur. |
 | 3 saatlik park artık 200 TL | Gerçek saat ilerledikçe dördüncü saat başlar. Testi sıfırlayın veya sabit saatle sınırı kontrol edin. |
 | GitHub 404 | Private davetin kabulünü, doğru hesabı ve repo adresini kontrol edin. |

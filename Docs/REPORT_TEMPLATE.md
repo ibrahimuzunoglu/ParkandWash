@@ -31,7 +31,7 @@ Park & Wash – Entegre Otopark ve Oto Yıkama Yönetim Sistemi
 
 ## Sistem mimarisi
 
-[WinForms, modül klasörleri, AppData ve veri akışı.]
+[WinForms, modül klasörleri, OrtakVeriler ve veri akışı.]
 
 ## Uygulama ekranları
 
@@ -68,7 +68,7 @@ Park & Wash – Entegre Otopark ve Oto Yıkama Yönetim Sistemi
 
 ## Ekip üyelerinin katkıları
 
-[Dört üyenin PR/commit, test ve sunum katkıları.]
+[Dört üyenin gerçekten yaptığı inceleme, test, sunum ve varsa değişiklikleri. Asistan desteğini açıkça yazın.]
 
 ## Sonuç
 
