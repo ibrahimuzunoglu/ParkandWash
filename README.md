@@ -20,7 +20,7 @@ C#, .NET 8 ve Windows Forms kullanıldı. Park yerleri bir dizide, kullanıcıla
 | İbrahim | Ücret, indirim, ödeme, işlem geçmişi ve günlük kazanç |
 | Emre | Park yeri seçimi, doluluk takibi ve otopark süre hesabı |
 | Devrim | Yıkama paketleri, ekstra hizmetler, yıkama sırası ve alan yönetimi |
-| Ömer | Kayıt, giriş, kullanıcı rolleri ve ekran geçişleri |
+| Ömer | - |
 
 Geliştirme sırasında yapay zekâ desteğinden yararlanıldı. Yukarıdaki tablo, ekip üyelerinin sorumluluğunu üstlendiği modülleri ve proje işlevlerini gösterir.
 
