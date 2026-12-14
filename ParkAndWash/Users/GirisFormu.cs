@@ -12,7 +12,10 @@ public partial class GirisFormu : Form
 
     private void Giris_Click(object? gonderen, EventArgs e)
     {
-        if (!KullaniciIslemleri.GirisYap(txtKullaniciAdi.Text, txtSifre.Text, out string mesaj))
+        string kullaniciAdi = txtKullaniciAdi.Text;
+        string sifre = txtSifre.Text;
+        bool girisBasarili = KullaniciIslemleri.GirisYap(kullaniciAdi, sifre, out string mesaj);
+        if (!girisBasarili)
         {
             lblDurum.Text = mesaj;
             txtSifre.Clear();
@@ -22,8 +25,9 @@ public partial class GirisFormu : Form
 
         txtSifre.Clear();
         lblDurum.Text = "";
+        Kullanici? aktifKullanici = OrtakVeriler.AktifKullanici;
         Form panel;
-        if (OrtakVeriler.AktifKullanici?.Rol == KullaniciRolu.Calisan)
+        if (aktifKullanici != null && aktifKullanici.Rol == KullaniciRolu.Calisan)
         {
             panel = new CalisanFormu();
         }

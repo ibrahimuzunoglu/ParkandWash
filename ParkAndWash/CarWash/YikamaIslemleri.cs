@@ -97,8 +97,10 @@ public static class YikamaIslemleri
             while (sira < bekleyenler.Count)
             {
                 YikamaIslemi siradaki = bekleyenler[sira];
-                if (islem.TalepZamani < siradaki.TalepZamani ||
-                    (islem.TalepZamani == siradaki.TalepZamani && islem.Kimlik < siradaki.Kimlik))
+                bool dahaEski = islem.TalepZamani < siradaki.TalepZamani;
+                bool ayniZaman = islem.TalepZamani == siradaki.TalepZamani;
+                bool kimligiOnce = islem.Kimlik < siradaki.Kimlik;
+                if (dahaEski || (ayniZaman && kimligiOnce))
                 {
                     break;
                 }

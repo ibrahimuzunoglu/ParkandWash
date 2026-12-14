@@ -48,14 +48,21 @@ public static class OtoparkIslemleri
         }
 
         TimeSpan parkSuresi = simdi - yer.GirisSaati.Value;
-        // Tam saat aşılırsa yeni saat ücreti alınır.
-        decimal saat = Math.Ceiling((decimal)parkSuresi.Ticks / TimeSpan.TicksPerHour);
-        if (saat < 1m)
+        long tamSaat = parkSuresi.Ticks / TimeSpan.TicksPerHour;
+        long kalan = parkSuresi.Ticks % TimeSpan.TicksPerHour;
+
+        // Bir saatten artan süre varsa sıradaki saat başlamıştır.
+        if (kalan > 0)
         {
-            saat = 1m;
+            tamSaat++;
         }
 
-        return saat * Sabitler.SaatlikOtoparkUcreti;
+        if (tamSaat == 0)
+        {
+            tamSaat = 1;
+        }
+
+        return tamSaat * Sabitler.SaatlikOtoparkUcreti;
     }
 
     public static bool ParkYeriniBosalt(int aracKimligi)

@@ -8,10 +8,11 @@ public static class KullaniciIslemleri
     public static bool KullaniciKaydet(string ad, string soyad, string kullaniciAdi,
         string sifre, string plaka, string marka, string model, out string mesaj)
     {
-        if (string.IsNullOrWhiteSpace(ad) || string.IsNullOrWhiteSpace(soyad) ||
-            string.IsNullOrWhiteSpace(kullaniciAdi) || string.IsNullOrWhiteSpace(sifre) ||
-            string.IsNullOrWhiteSpace(plaka) || string.IsNullOrWhiteSpace(marka) ||
-            string.IsNullOrWhiteSpace(model))
+        bool adEksik = string.IsNullOrWhiteSpace(ad) || string.IsNullOrWhiteSpace(soyad);
+        bool hesapEksik = string.IsNullOrWhiteSpace(kullaniciAdi) || string.IsNullOrWhiteSpace(sifre);
+        bool aracEksik = string.IsNullOrWhiteSpace(plaka) ||
+            string.IsNullOrWhiteSpace(marka) || string.IsNullOrWhiteSpace(model);
+        if (adEksik || hesapEksik || aracEksik)
         {
             mesaj = "Bütün alanları doldurun.";
             return false;
@@ -97,9 +98,10 @@ public static class KullaniciIslemleri
             return false;
         }
 
+        string arananKullaniciAdi = kullaniciAdi.Trim();
         foreach (Kullanici kullanici in OrtakVeriler.Kullanicilar)
         {
-            bool adDogru = string.Equals(kullanici.KullaniciAdi, kullaniciAdi.Trim(),
+            bool adDogru = string.Equals(kullanici.KullaniciAdi, arananKullaniciAdi,
                 StringComparison.OrdinalIgnoreCase);
             if (adDogru && kullanici.Sifre == sifre)
             {

@@ -14,13 +14,12 @@ public partial class GunlukKazancFormu : Form
     private void Yenile_Click(object? gonderen, EventArgs e)
     {
         DateTime secilenGun = dtpGun.Value.Date;
-        OdemeIslemleri.GunlukKazanciHesapla(secilenGun, out decimal otoparkGeliri,
-            out decimal yikamaGeliri, out decimal toplamKazanc, out int aracSayisi);
+        GunlukKazanc kazanc = OdemeIslemleri.GunlukKazanciHesapla(secilenGun);
 
-        lblOtoparkGeliri.Text = "Net otopark: " + otoparkGeliri.ToString("N2") + " TL";
-        lblYikamaGeliri.Text = "Yıkama geliri: " + yikamaGeliri.ToString("N2") + " TL";
-        lblToplamKazanc.Text = "Toplam kazanç: " + toplamKazanc.ToString("N2") + " TL";
-        lblAracSayisi.Text = "Hizmet verilen araç: " + aracSayisi;
+        lblOtoparkGeliri.Text = "Net otopark: " + kazanc.OtoparkGeliri.ToString("N2") + " TL";
+        lblYikamaGeliri.Text = "Yıkama geliri: " + kazanc.YikamaGeliri.ToString("N2") + " TL";
+        lblToplamKazanc.Text = "Toplam kazanç: " + kazanc.ToplamKazanc.ToString("N2") + " TL";
+        lblAracSayisi.Text = "Hizmet verilen araç: " + kazanc.AracSayisi;
 
         int doluYerSayisi = Sabitler.OtoparkKapasitesi - OtoparkIslemleri.BosYerSayisiniBul();
         lblDoluluk.Text = $"Anlık park doluluğu: {doluYerSayisi} / {Sabitler.OtoparkKapasitesi}";
@@ -35,7 +34,13 @@ public partial class GunlukKazancFormu : Form
             }
 
             Arac? arac = OrtakVeriler.AracBul(odeme.AracKimligi);
-            dgvOdemeler.Rows.Add(odeme.Tarih.ToString("HH:mm"), arac?.Plaka ?? "",
+            string plaka = "";
+            if (arac != null)
+            {
+                plaka = arac.Plaka;
+            }
+
+            dgvOdemeler.Rows.Add(odeme.Tarih.ToString("HH:mm"), plaka,
                 odeme.OtoparkUcreti.ToString("N2"), odeme.YikamaUcreti.ToString("N2"),
                 odeme.Indirim.ToString("N2"), odeme.ToplamUcret.ToString("N2"));
         }

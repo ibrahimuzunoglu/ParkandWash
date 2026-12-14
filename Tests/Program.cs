@@ -17,6 +17,7 @@ internal static class Program
         KullaniciTestleri();
         OtoparkTestleri();
         YikamaTestleri();
+        YikamaSirasiTesti();
         OdemeTestleri();
         UctanUcaTest();
 
@@ -59,16 +60,19 @@ internal static class Program
             "Hatalı istek iki listeyi de değiştirmez");
         KontrolEt(Kaydet("aday", "06 PW 999"), "Müşteri ve araç birlikte kaydedilir");
         KontrolEt(!KullaniciIslemleri.GirisYap("aday", "yanlış", out _), "Yanlış şifre reddedilir");
-        KontrolEt(KullaniciIslemleri.GirisYap(" ADAY ", "DemoYeni8!", out _) &&
-            OrtakVeriler.AktifKullanici?.Rol == KullaniciRolu.Musteri, "Müşteri girişi ve rolü");
-        Arac arac = KullaniciIslemleri.AktifMusterininAraci()
-            ?? throw new InvalidOperationException("Yeni müşterinin aracı bulunamadı.");
-        KontrolEt(arac.Kimlik == 5 && arac.KullaniciKimligi == OrtakVeriler.AktifKullanici?.Kimlik,
+        bool musteriGirdi = KullaniciIslemleri.GirisYap(" ADAY ", "DemoYeni8!", out _);
+        Kullanici? musteri = OrtakVeriler.AktifKullanici;
+        KontrolEt(musteriGirdi && musteri != null && musteri.Rol == KullaniciRolu.Musteri,
+            "Müşteri girişi ve rolü");
+        Arac? arac = KullaniciIslemleri.AktifMusterininAraci();
+        KontrolEt(arac != null && musteri != null && arac.Kimlik == 5 && arac.KullaniciKimligi == musteri.Kimlik,
             "Örnek veri varken kimlik çakışmaz");
         KullaniciIslemleri.OturumuKapat();
-        KontrolEt(KullaniciIslemleri.GirisYap("calisan", "ParkDemo8!", out _) &&
-            OrtakVeriler.AktifKullanici?.Rol == KullaniciRolu.Calisan &&
-            KullaniciIslemleri.AktifMusterininAraci() == null, "Çalışan girişi ve rolü");
+        bool calisanGirdi = KullaniciIslemleri.GirisYap("calisan", "ParkDemo8!", out _);
+        Kullanici? calisan = OrtakVeriler.AktifKullanici;
+        bool calisaninAraciYok = KullaniciIslemleri.AktifMusterininAraci() == null;
+        KontrolEt(calisanGirdi && calisan != null && calisan.Rol == KullaniciRolu.Calisan &&
+            calisaninAraciYok, "Çalışan girişi ve rolü");
         KontrolEt(OrtakVeriler.Araclar.Count == 4, "Hesap geçişi araç kayıtlarını silmez");
         OrtakVeriler.BaslangicVerileriniHazirla();
         KontrolEt(OrtakVeriler.Kullanicilar.Count == 1 && OrtakVeriler.Araclar.Count == 0 &&
@@ -93,6 +97,8 @@ internal static class Program
         KontrolEt(OtoparkIslemleri.OtoparkUcretiHesapla(2, simdi.AddHours(1)) == 50m, "Tam bir saat 50 TL");
         KontrolEt(OtoparkIslemleri.OtoparkUcretiHesapla(2, simdi.AddHours(1).AddTicks(1)) == 100m,
             "Bir saat bir tick 100 TL");
+        KontrolEt(OtoparkIslemleri.OtoparkUcretiHesapla(2, simdi.AddTicks(-1)) == 0m,
+            "Girişten önceki zaman otopark ücreti üretmez");
         KontrolEt(OtoparkIslemleri.OtoparkUcretiHesapla(3, simdi) == 100m, "80 dakika 100 TL");
         KontrolEt(OtoparkIslemleri.ParkYeriniBosalt(2) && !yer.DoluMu && yer.GirisSaati == null &&
             yer.AracKimligi == null, "Parkın üç alanı sıfırlanır");
@@ -116,18 +122,50 @@ internal static class Program
             "Detaylı temizlik 600 TL");
         KontrolEt(YikamaIslemleri.YikamaTalebiOlustur(2, YikamaPaketi.IcDisYikama, true, false, simdi, out _),
             "Yeni yıkama talebi kabul edilir");
+        YikamaIslemi? adayYikamasi = YikamaIslemleri.AracinYikamasiniBul(2);
         KontrolEt(YikamaIslemleri.BekleyenYikamalariGetir().Count == 4 &&
-            YikamaIslemleri.AracinYikamasiniBul(2)?.Ucret == 500m, "Talep kuyruğa fiyatıyla eklenir");
+            adayYikamasi != null && adayYikamasi.Ucret == 500m, "Talep kuyruğa fiyatıyla eklenir");
         KontrolEt(!YikamaIslemleri.YikamaTalebiOlustur(7, YikamaPaketi.DisYikama, false, false, simdi, out _),
             "Tamamlanmış ama ödenmemiş yıkama yeni talebi engeller");
-        KontrolEt(YikamaIslemleri.YikamaBaslat(2, out _) &&
-            YikamaIslemleri.AlandakiYikamayiBul(2)?.AracKimligi == 3, "Sıradaki en eski araç alan 2'ye alınır");
+        bool basladi = YikamaIslemleri.YikamaBaslat(2, out _);
+        YikamaIslemi? alandakiYikama = YikamaIslemleri.AlandakiYikamayiBul(2);
+        KontrolEt(basladi && alandakiYikama != null && alandakiYikama.AracKimligi == 3,
+            "Sıradaki en eski araç alan 2'ye alınır");
         KontrolEt(!YikamaIslemleri.YikamaBaslat(1, out _) && !YikamaIslemleri.YikamaBaslat(2, out _),
             "İki alan doluyken üçüncü araç başlamaz");
-        KontrolEt(YikamaIslemleri.YikamaTamamla(1, out _) && YikamaIslemleri.AlanBosMu(1) &&
-            YikamaIslemleri.AracinYikamasiniBul(6)?.Durum == YikamaDurumu.Tamamlandi,
+        bool tamamlandi = YikamaIslemleri.YikamaTamamla(1, out _);
+        YikamaIslemi? tamamlananYikama = YikamaIslemleri.AracinYikamasiniBul(6);
+        KontrolEt(tamamlandi && YikamaIslemleri.AlanBosMu(1) &&
+            tamamlananYikama != null && tamamlananYikama.Durum == YikamaDurumu.Tamamlandi,
             "Tamamlama alanı açar ve müşteri durumunu günceller");
         KontrolEt(!YikamaIslemleri.YikamaTamamla(1, out _), "Boş alan tamamlanamaz");
+    }
+
+    private static void YikamaSirasiTesti()
+    {
+        OrnekVeriler.SenaryoYukle(DenemeSenaryosu.Kullanici);
+        DateTime simdi = OrnekVeriler.OrnekZamani;
+        DateTime once = simdi.AddMinutes(-1);
+        bool gecTalep = YikamaIslemleri.YikamaTalebiOlustur(
+            2, YikamaPaketi.DisYikama, false, false, simdi, out _);
+        bool ilkEsitTalep = YikamaIslemleri.YikamaTalebiOlustur(
+            3, YikamaPaketi.DisYikama, false, false, once, out _);
+        bool ikinciEsitTalep = YikamaIslemleri.YikamaTalebiOlustur(
+            4, YikamaPaketi.DisYikama, false, false, once, out _);
+        KontrolEt(gecTalep && ilkEsitTalep && ikinciEsitTalep, "Üç sıra testi talebi kaydedilir");
+
+        // Eşit saat kuralını, küçük kimlik listeye daha sonra geliyormuş gibi deniyoruz.
+        if (OrtakVeriler.Yikamalar.Count == 3)
+        {
+            YikamaIslemi eskiIkinci = OrtakVeriler.Yikamalar[1];
+            OrtakVeriler.Yikamalar[1] = OrtakVeriler.Yikamalar[2];
+            OrtakVeriler.Yikamalar[2] = eskiIkinci;
+        }
+
+        List<YikamaIslemi> bekleyenler = YikamaIslemleri.BekleyenYikamalariGetir();
+        KontrolEt(bekleyenler.Count == 3 && bekleyenler[0].AracKimligi == 3 &&
+            bekleyenler[1].AracKimligi == 4 && bekleyenler[2].AracKimligi == 2,
+            "Talep saati önce, eşit saatte küçük işlem kimliği önde");
     }
 
     private static void OdemeTestleri()
@@ -162,10 +200,13 @@ internal static class Program
             YikamaIslemleri.AracinYikamasiniBul(4) == null, "Park ve tamamlanan yıkama temizlenir");
         KontrolEt(OdemeIslemleri.MusteriGecmisiniGetir(6).Count == 2, "Geçmiş doğru müşteriye filtrelenir");
 
-        OdemeIslemleri.GunlukKazanciHesapla(simdi, out decimal parkGeliri, out decimal yikamaGeliri,
-            out decimal toplamKazanc, out int aracSayisi);
-        KontrolEt(parkGeliri == 350m && yikamaGeliri == 1050m && toplamKazanc == 1400m && aracSayisi == 4,
+        GunlukKazanc kazanc = OdemeIslemleri.GunlukKazanciHesapla(simdi);
+        KontrolEt(kazanc.OtoparkGeliri == 350m && kazanc.YikamaGeliri == 1050m &&
+            kazanc.ToplamKazanc == 1400m && kazanc.AracSayisi == 4,
             "Günlük toplam yalnız bugünün ödemelerini içerir");
+        GunlukKazanc bosGun = OdemeIslemleri.GunlukKazanciHesapla(simdi.AddDays(1));
+        KontrolEt(bosGun.OtoparkGeliri == 0m && bosGun.YikamaGeliri == 0m &&
+            bosGun.ToplamKazanc == 0m && bosGun.AracSayisi == 0, "Ödemesiz günün toplamları sıfırdır");
     }
 
     private static void UctanUcaTest()
@@ -174,15 +215,20 @@ internal static class Program
         DateTime giris = new DateTime(2030, 3, 4, 10, 0, 0);
         KontrolEt(Kaydet("sunum", "06 PW 555") && KullaniciIslemleri.GirisYap("sunum", "DemoYeni8!", out _),
             "Demo müşteri kaydı ve giriş");
-        Arac arac = KullaniciIslemleri.AktifMusterininAraci()
-            ?? throw new InvalidOperationException("Demo aracı bulunamadı.");
+        Arac? arac = KullaniciIslemleri.AktifMusterininAraci();
+        if (arac == null)
+        {
+            KontrolEt(false, "Demo aracı bulunamadı");
+            return;
+        }
         KontrolEt(OtoparkIslemleri.AracParkEt(arac.Kimlik, 1, giris, out _) &&
             YikamaIslemleri.YikamaTalebiOlustur(arac.Kimlik, YikamaPaketi.IcDisYikama, false, false, giris, out _),
             "Demo parkı ve yıkama talebi");
         KullaniciIslemleri.OturumuKapat();
         KontrolEt(KullaniciIslemleri.GirisYap("calisan", "ParkDemo8!", out _) &&
             YikamaIslemleri.YikamaBaslat(1, out _), "Çalışan sıradaki yıkamayı başlatır");
-        KontrolEt(OtoparkIslemleri.AracinParkYeriniBul(arac.Kimlik)?.Numara == 1 &&
+        ParkYeri? yer = OtoparkIslemleri.AracinParkYeriniBul(arac.Kimlik);
+        KontrolEt(yer != null && yer.Numara == 1 &&
             YikamaIslemleri.YikamaTamamla(1, out _), "Yıkama sırasında park yeri korunur");
         KullaniciIslemleri.OturumuKapat();
         KontrolEt(KullaniciIslemleri.GirisYap("sunum", "DemoYeni8!", out _) &&
@@ -190,9 +236,9 @@ internal static class Program
             OtoparkIslemleri.BosYerSayisiniBul() == 12, "Müşteri öder ve park yeri boşalır");
         KontrolEt(OtoparkIslemleri.AracParkEt(arac.Kimlik, 1, giris.AddHours(4), out _) &&
             OdemeIslemleri.OdemeYap(arac.Kimlik, giris.AddHours(4), out _), "Yeni park hizmeti ayrı işlem olarak ödenir");
-        OdemeIslemleri.GunlukKazanciHesapla(giris, out decimal parkGeliri, out decimal yikamaGeliri,
-            out decimal toplamKazanc, out int aracSayisi);
-        KontrolEt(parkGeliri == 170m && yikamaGeliri == 350m && toplamKazanc == 520m && aracSayisi == 1,
+        GunlukKazanc kazanc = OdemeIslemleri.GunlukKazanciHesapla(giris);
+        KontrolEt(kazanc.OtoparkGeliri == 170m && kazanc.YikamaGeliri == 350m &&
+            kazanc.ToplamKazanc == 520m && kazanc.AracSayisi == 1,
             "İki işlem de gelire girer, araç bir kez sayılır");
     }
 }

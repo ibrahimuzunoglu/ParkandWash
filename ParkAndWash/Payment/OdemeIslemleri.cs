@@ -125,12 +125,9 @@ public static class OdemeIslemleri
         return gecmis;
     }
 
-    public static void GunlukKazanciHesapla(DateTime gun, out decimal otoparkGeliri,
-        out decimal yikamaGeliri, out decimal toplamKazanc, out int aracSayisi)
+    public static GunlukKazanc GunlukKazanciHesapla(DateTime gun)
     {
-        otoparkGeliri = 0m;
-        yikamaGeliri = 0m;
-        toplamKazanc = 0m;
+        GunlukKazanc sonuc = new GunlukKazanc();
         List<int> aracKimlikleri = new List<int>();
 
         foreach (Odeme odeme in OrtakVeriler.Odemeler)
@@ -140,15 +137,16 @@ public static class OdemeIslemleri
                 continue;
             }
 
-            otoparkGeliri += odeme.OtoparkUcreti - odeme.Indirim;
-            yikamaGeliri += odeme.YikamaUcreti;
-            toplamKazanc += odeme.ToplamUcret;
+            sonuc.OtoparkGeliri += odeme.OtoparkUcreti - odeme.Indirim;
+            sonuc.YikamaGeliri += odeme.YikamaUcreti;
+            sonuc.ToplamKazanc += odeme.ToplamUcret;
             if (!aracKimlikleri.Contains(odeme.AracKimligi))
             {
                 aracKimlikleri.Add(odeme.AracKimligi);
             }
         }
 
-        aracSayisi = aracKimlikleri.Count;
+        sonuc.AracSayisi = aracKimlikleri.Count;
+        return sonuc;
     }
 }

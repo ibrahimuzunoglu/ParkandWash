@@ -74,7 +74,13 @@ public partial class YikamaYonetimFormu : Form
         }
 
         Arac? arac = OrtakVeriler.AracBul(yikama.AracKimligi);
-        etiket.Text = "Alan " + alanNumarasi + ": " + arac?.Plaka + " — Yıkanıyor";
+        string plaka = "";
+        if (arac != null)
+        {
+            plaka = arac.Plaka;
+        }
+
+        etiket.Text = "Alan " + alanNumarasi + ": " + plaka + " — Yıkanıyor";
     }
 
     private void Kapat_Click(object? gonderen, EventArgs e)

@@ -77,8 +77,12 @@ public partial class OtoparkFormu : Form
         }
 
         decimal ucret = OtoparkIslemleri.OtoparkUcretiHesapla(arac.Kimlik, simdi);
-        lblParkBilgisi.Text = $"Yer: P{yer.Numara:00}   Giriş: {yer.GirisSaati.Value:dd.MM.yyyy HH:mm}";
-        lblParkSuresi.Text = $"Park süresi: {(int)parkSuresi.TotalHours} saat {parkSuresi.Minutes} dk {parkSuresi.Seconds} sn";
+        string parkNumarasi = yer.Numara.ToString("00");
+        string girisSaati = yer.GirisSaati.Value.ToString("dd.MM.yyyy HH:mm");
+        int gecenSaat = (int)parkSuresi.TotalHours;
+        lblParkBilgisi.Text = "Yer: P" + parkNumarasi + "   Giriş: " + girisSaati;
+        lblParkSuresi.Text = "Park süresi: " + gecenSaat + " saat " +
+            parkSuresi.Minutes + " dk " + parkSuresi.Seconds + " sn";
         lblGuncelUcret.Text = "Güncel ücret: " + ucret.ToString("N2") + " TL";
     }
 
@@ -91,7 +95,16 @@ public partial class OtoparkFormu : Form
     {
         Arac? arac = KullaniciIslemleri.AktifMusterininAraci();
         Button? buton = gonderen as Button;
-        if (arac == null || buton == null || !int.TryParse(Convert.ToString(buton.Tag), out int parkNumarasi))
+        if (arac == null || buton == null)
+        {
+            lblDurum.Text = "Park etmek için bir müşteri aracı ve park yeri gerekir.";
+            return;
+        }
+
+        string? parkEtiketi = Convert.ToString(buton.Tag);
+        int parkNumarasi;
+        bool numaraOkundu = int.TryParse(parkEtiketi, out parkNumarasi);
+        if (!numaraOkundu)
         {
             lblDurum.Text = "Park etmek için bir müşteri aracı ve park yeri gerekir.";
             return;
