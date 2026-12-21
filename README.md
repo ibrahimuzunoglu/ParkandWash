@@ -22,7 +22,6 @@ C#, .NET 8 ve Windows Forms kullanıldı. Park yerleri bir dizide, kullanıcıla
 | Devrim | Yıkama paketleri, ekstra hizmetler, yıkama sırası ve alan yönetimi |
 | Ömer | - |
 
-Geliştirme sırasında yapay zekâ desteğinden yararlanıldı. Yukarıdaki tablo, ekip üyelerinin sorumluluğunu üstlendiği modülleri ve proje işlevlerini gösterir.
 
 ## Visual Studio ile çalıştırma
 
